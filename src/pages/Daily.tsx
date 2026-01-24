@@ -1,6 +1,6 @@
 import { Header } from '@/components/Header';
 import { DailyDraw } from '@/components/DailyDraw';
-import { getCurrentSeason } from '@/lib/mockData';
+import { getCurrentSeasonInfo } from '@/lib/gameData';
 import { Sparkles } from 'lucide-react';
 
 const Daily = () => {
@@ -10,6 +10,7 @@ const Daily = () => {
     month: 'long',
     year: 'numeric'
   });
+  const seasonInfo = getCurrentSeasonInfo();
 
   return (
     <div className="min-h-screen">
@@ -21,7 +22,7 @@ const Daily = () => {
           <div className="inline-flex items-center gap-2 bg-grass/20 rounded-full px-4 py-2 mb-4">
             <Sparkles className="w-4 h-4 text-grass-light" />
             <span className="text-sm font-medium text-grass-light uppercase tracking-wider">
-              {getCurrentSeason()}
+              {seasonInfo.month} {seasonInfo.year}
             </span>
           </div>
           <h1 className="font-display text-5xl md:text-6xl text-foreground mb-4">

@@ -1,22 +1,26 @@
 import { useState, useCallback } from 'react';
-import { Player, mockPlayers, shufflePlayers } from '@/lib/mockData';
+import { Player, shufflePlayers, getPlayers, registerMatch } from '@/lib/gameData';
 import { TeamCrest } from './TeamCrest';
 import { Button } from './ui/button';
 import { cn } from '@/lib/utils';
-import { Play, RotateCcw, Trophy, Handshake, X, Sparkles } from 'lucide-react';
+import { Play, RotateCcw, Trophy, Handshake, X, Sparkles, Save } from 'lucide-react';
+import { toast } from 'sonner';
 
 export function DailyDraw() {
   const [isDrawing, setIsDrawing] = useState(false);
   const [drawComplete, setDrawComplete] = useState(false);
   const [drawnOrder, setDrawnOrder] = useState<Player[]>([]);
   const [currentRevealIndex, setCurrentRevealIndex] = useState(-1);
+  const [isSaved, setIsSaved] = useState(false);
 
   const startDraw = useCallback(async () => {
     setIsDrawing(true);
     setDrawComplete(false);
     setCurrentRevealIndex(-1);
+    setIsSaved(false);
     
-    const shuffled = shufflePlayers(mockPlayers);
+    const players = getPlayers();
+    const shuffled = shufflePlayers(players);
     setDrawnOrder(shuffled);
 
     // Reveal each player one by one with dramatic timing
@@ -30,10 +34,21 @@ export function DailyDraw() {
     setDrawComplete(true);
   }, []);
 
+  const saveMatch = useCallback(() => {
+    if (drawnOrder.length > 0 && !isSaved) {
+      registerMatch(drawnOrder);
+      setIsSaved(true);
+      toast.success('Resultado salvo com sucesso!', {
+        description: 'A pontuação foi atualizada na tabela.'
+      });
+    }
+  }, [drawnOrder, isSaved]);
+
   const resetDraw = useCallback(() => {
     setDrawnOrder([]);
     setDrawComplete(false);
     setCurrentRevealIndex(-1);
+    setIsSaved(false);
   }, []);
 
   const getResultIcon = (position: number) => {
@@ -85,17 +100,38 @@ export function DailyDraw() {
         )}
         
         {drawComplete && (
-          <Button
-            onClick={resetDraw}
-            variant="outline"
-            size="lg"
-            className="font-display text-lg tracking-wider"
-          >
-            <RotateCcw className="w-5 h-5 mr-2" />
-            NOVO SORTEIO
-          </Button>
+          <div className="flex gap-3">
+            {!isSaved && (
+              <Button
+                onClick={saveMatch}
+                size="lg"
+                className="font-display text-lg tracking-wider bg-gold hover:bg-gold/80 text-background"
+              >
+                <Save className="w-5 h-5 mr-2" />
+                SALVAR RESULTADO
+              </Button>
+            )}
+            <Button
+              onClick={resetDraw}
+              variant="outline"
+              size="lg"
+              className="font-display text-lg tracking-wider"
+            >
+              <RotateCcw className="w-5 h-5 mr-2" />
+              NOVO SORTEIO
+            </Button>
+          </div>
         )}
       </div>
+
+      {/* Saved confirmation */}
+      {isSaved && (
+        <div className="text-center py-2">
+          <span className="inline-flex items-center gap-2 bg-grass/20 text-grass-light px-4 py-2 rounded-full text-sm font-medium">
+            ✓ Resultado salvo na temporada
+          </span>
+        </div>
+      )}
 
       {/* Draw Animation Area */}
       {isDrawing && currentRevealIndex < 0 && (

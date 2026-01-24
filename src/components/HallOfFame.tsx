@@ -1,11 +1,54 @@
-import { mockPastChampions, Player } from '@/lib/mockData';
+import { getPastChampions, getPlayers } from '@/lib/gameData';
 import { TeamCrest } from './TeamCrest';
-import { Trophy, Star, Crown } from 'lucide-react';
+import { Trophy, Star, Crown, Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function HallOfFame() {
+  const pastChampions = getPastChampions();
+  const players = getPlayers();
+  
+  // If no past champions, show current leader as potential champion
+  if (pastChampions.length === 0) {
+    const leader = players[0];
+    
+    return (
+      <div className="space-y-8">
+        {/* No Champions Yet */}
+        <div className="relative rounded-2xl overflow-hidden bg-card/80 backdrop-blur-sm border border-border">
+          <div className="relative p-8 text-center">
+            <Info className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+            <h2 className="font-display text-2xl text-muted-foreground mb-2">Temporada em Andamento</h2>
+            <p className="text-muted-foreground mb-6">
+              Nenhum campeão ainda. O Hall da Fama será preenchido ao final de cada temporada.
+            </p>
+            
+            {leader && leader.points > 0 && (
+              <div className="inline-flex flex-col items-center gap-4 bg-gold/10 rounded-xl p-6 border border-gold/30">
+                <span className="text-sm font-medium uppercase text-gold">Líder Atual</span>
+                <TeamCrest 
+                  emoji={leader.crestEmoji} 
+                  teamName={leader.teamName} 
+                  size="xl" 
+                  isChampion 
+                />
+                <div>
+                  <h3 className="font-display text-2xl text-foreground">{leader.teamName}</h3>
+                  <p className="text-muted-foreground">{leader.name}</p>
+                  <div className="flex items-center justify-center gap-2 mt-2 text-gold">
+                    <Trophy className="w-4 h-4" />
+                    <span className="font-display text-lg">{leader.points} pts</span>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   // Calculate titles per player
-  const titleCounts = mockPastChampions.reduce((acc, { player }) => {
+  const titleCounts = pastChampions.reduce((acc, { player }) => {
     acc[player.id] = (acc[player.id] || 0) + 1;
     return acc;
   }, {} as Record<string, number>);
@@ -14,7 +57,7 @@ export function HallOfFame() {
   const topScorer = Object.entries(titleCounts)
     .sort(([, a], [, b]) => b - a)
     .map(([id, count]) => ({ 
-      player: mockPastChampions.find(c => c.player.id === id)!.player, 
+      player: pastChampions.find(c => c.player.id === id)!.player, 
       count 
     }))[0];
 
@@ -51,7 +94,7 @@ export function HallOfFame() {
         </div>
         
         <div className="divide-y divide-border">
-          {mockPastChampions.map(({ season, player }, index) => (
+          {pastChampions.map(({ season, player }, index) => (
             <div
               key={season}
               className={cn(

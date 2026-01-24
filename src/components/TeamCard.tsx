@@ -1,4 +1,4 @@
-import { Player } from '@/lib/mockData';
+import { Player } from '@/lib/gameData';
 import { TeamCrest } from './TeamCrest';
 import { cn } from '@/lib/utils';
 import { Trophy, TrendingUp, TrendingDown, Minus } from 'lucide-react';

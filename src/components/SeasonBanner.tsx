@@ -1,9 +1,11 @@
-import { getCurrentSeason, mockPlayers } from '@/lib/mockData';
+import { getCurrentSeasonInfo, getPlayers } from '@/lib/gameData';
 import { TeamCrest } from './TeamCrest';
 import { Calendar, TrendingUp, Trophy } from 'lucide-react';
 
 export function SeasonBanner() {
-  const leader = [...mockPlayers].sort((a, b) => b.points - a.points)[0];
+  const players = getPlayers();
+  const leader = players[0]; // Already sorted by points
+  const seasonInfo = getCurrentSeasonInfo();
   const daysRemaining = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate() - new Date().getDate();
 
   return (
@@ -23,7 +25,7 @@ export function SeasonBanner() {
               <span className="text-sm font-medium uppercase tracking-wider">Temporada Atual</span>
             </div>
             <h2 className="font-display text-4xl md:text-5xl text-foreground mb-2">
-              {getCurrentSeason()}
+              {seasonInfo.month} {seasonInfo.year}
             </h2>
             <p className="text-muted-foreground">
               {daysRemaining} dias restantes
@@ -31,20 +33,26 @@ export function SeasonBanner() {
           </div>
 
           {/* Leader Card */}
-          <div className="flex items-center gap-4 bg-gold/10 rounded-xl p-4 border border-gold/30">
-            <div className="flex items-center gap-1 text-gold">
-              <TrendingUp className="w-5 h-5" />
-              <span className="text-sm font-medium uppercase">Líder</span>
-            </div>
-            <TeamCrest emoji={leader.crestEmoji} teamName={leader.teamName} size="md" isChampion />
-            <div>
-              <div className="font-display text-xl text-foreground">{leader.teamName}</div>
-              <div className="flex items-center gap-2 text-gold">
-                <Trophy className="w-4 h-4" />
-                <span className="font-display text-lg">{leader.points} pts</span>
+          {leader && leader.points > 0 ? (
+            <div className="flex items-center gap-4 bg-gold/10 rounded-xl p-4 border border-gold/30">
+              <div className="flex items-center gap-1 text-gold">
+                <TrendingUp className="w-5 h-5" />
+                <span className="text-sm font-medium uppercase">Líder</span>
+              </div>
+              <TeamCrest emoji={leader.crestEmoji} teamName={leader.teamName} size="md" isChampion />
+              <div>
+                <div className="font-display text-xl text-foreground">{leader.teamName}</div>
+                <div className="flex items-center gap-2 text-gold">
+                  <Trophy className="w-4 h-4" />
+                  <span className="font-display text-lg">{leader.points} pts</span>
+                </div>
               </div>
             </div>
-          </div>
+          ) : (
+            <div className="flex items-center gap-4 bg-secondary/30 rounded-xl p-4 border border-border">
+              <span className="text-muted-foreground">Nenhuma partida ainda</span>
+            </div>
+          )}
         </div>
       </div>
     </div>
