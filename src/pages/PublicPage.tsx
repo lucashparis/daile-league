@@ -1,13 +1,17 @@
 import { LeagueTable } from '@/components/LeagueTable';
 import { MatchResult } from '@/components/MatchResult';
 import { HallOfFame } from '@/components/HallOfFame';
-import { mockPlayers, mockRecentMatches, getCurrentSeason } from '@/lib/mockData';
+import { getPlayers, getRecentMatches, getCurrentSeasonInfo } from '@/lib/gameData';
 import { ExternalLink, Trophy, Calendar, Crown, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { Link } from 'react-router-dom';
 
 const PublicPage = () => {
+  const players = getPlayers();
+  const recentMatches = getRecentMatches(5);
+  const seasonInfo = getCurrentSeasonInfo();
+
   const handleShare = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -29,7 +33,7 @@ const PublicPage = () => {
               </div>
               <div>
                 <h1 className="font-display text-xl leading-none text-foreground">DAILY LEAGUE</h1>
-                <p className="text-xs text-muted-foreground">{getCurrentSeason()}</p>
+                <p className="text-xs text-muted-foreground">{seasonInfo.month} {seasonInfo.year}</p>
               </div>
             </div>
 
@@ -55,7 +59,7 @@ const PublicPage = () => {
           <div className="absolute inset-0 grass-texture opacity-20 rounded-2xl" />
           <div className="relative">
             <h2 className="font-display text-4xl md:text-6xl text-foreground mb-4">
-              {getCurrentSeason()}
+              {seasonInfo.month} {seasonInfo.year}
             </h2>
             <p className="text-xl text-muted-foreground">
               Acompanhe a classificação do campeonato das dailies em tempo real
@@ -69,7 +73,7 @@ const PublicPage = () => {
             <Trophy className="w-6 h-6 text-gold" />
             <h2 className="font-display text-3xl text-foreground">Classificação</h2>
           </div>
-          <LeagueTable players={mockPlayers} />
+          <LeagueTable players={players} />
         </section>
 
         {/* Recent Matches Section */}
@@ -78,11 +82,17 @@ const PublicPage = () => {
             <Calendar className="w-6 h-6 text-primary" />
             <h2 className="font-display text-3xl text-foreground">Últimas Partidas</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {mockRecentMatches.map((match) => (
-              <MatchResult key={match.id} match={match} />
-            ))}
-          </div>
+          {recentMatches.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {recentMatches.map((match) => (
+                <MatchResult key={match.id} match={match} />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-xl bg-card/80 backdrop-blur-sm border border-border p-8 text-center">
+              <p className="text-muted-foreground">Nenhuma partida ainda. O campeonato está prestes a começar!</p>
+            </div>
+          )}
         </section>
 
         {/* Hall of Fame Section */}

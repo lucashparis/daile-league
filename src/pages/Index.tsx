@@ -2,10 +2,14 @@ import { Header } from '@/components/Header';
 import { SeasonBanner } from '@/components/SeasonBanner';
 import { LeagueTable } from '@/components/LeagueTable';
 import { MatchResult } from '@/components/MatchResult';
-import { mockPlayers, mockRecentMatches, getCurrentSeason } from '@/lib/mockData';
+import { getPlayers, getRecentMatches, getCurrentSeasonInfo } from '@/lib/gameData';
 import { Calendar } from 'lucide-react';
 
 const Index = () => {
+  const players = getPlayers();
+  const recentMatches = getRecentMatches(3);
+  const seasonInfo = getCurrentSeasonInfo();
+
   return (
     <div className="min-h-screen">
       <Header />
@@ -16,7 +20,7 @@ const Index = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* League Table - Main Content */}
           <div className="lg:col-span-2">
-            <LeagueTable players={mockPlayers} title={`Classificação - ${getCurrentSeason()}`} />
+            <LeagueTable players={players} title={`Classificação - ${seasonInfo.month} ${seasonInfo.year}`} />
           </div>
           
           {/* Recent Matches - Sidebar */}
@@ -26,9 +30,15 @@ const Index = () => {
               <h2 className="font-display text-xl text-foreground">Últimas Partidas</h2>
             </div>
             
-            {mockRecentMatches.slice(0, 3).map((match) => (
-              <MatchResult key={match.id} match={match} />
-            ))}
+            {recentMatches.length > 0 ? (
+              recentMatches.map((match) => (
+                <MatchResult key={match.id} match={match} />
+              ))
+            ) : (
+              <div className="rounded-xl bg-card/80 backdrop-blur-sm border border-border p-6 text-center">
+                <p className="text-muted-foreground">Nenhuma partida ainda. Inicie uma Daily!</p>
+              </div>
+            )}
           </div>
         </div>
       </main>

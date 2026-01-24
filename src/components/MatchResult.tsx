@@ -1,28 +1,28 @@
-import { Match, formatDate } from '@/lib/mockData';
+import { MatchResult as MatchResultType, formatDate, getPlayerById } from '@/lib/gameData';
 import { TeamCrest } from './TeamCrest';
 import { cn } from '@/lib/utils';
 import { Trophy, Handshake, X } from 'lucide-react';
 
 interface MatchResultProps {
-  match: Match;
+  match: MatchResultType;
 }
 
 export function MatchResult({ match }: MatchResultProps) {
-  const getResultIcon = (position: number) => {
-    if (position === 0) return <Trophy className="w-4 h-4 text-gold" />;
-    if (position <= 2) return <Handshake className="w-4 h-4 text-silver" />;
+  const getResultIcon = (result: 'win' | 'draw' | 'loss') => {
+    if (result === 'win') return <Trophy className="w-4 h-4 text-gold" />;
+    if (result === 'draw') return <Handshake className="w-4 h-4 text-silver" />;
     return <X className="w-4 h-4 text-destructive/60" />;
   };
 
-  const getResultLabel = (position: number) => {
-    if (position === 0) return 'Vitória';
-    if (position <= 2) return 'Empate';
+  const getResultLabel = (result: 'win' | 'draw' | 'loss') => {
+    if (result === 'win') return 'Vitória';
+    if (result === 'draw') return 'Empate';
     return 'Derrota';
   };
 
-  const getResultStyle = (position: number) => {
-    if (position === 0) return 'border-l-gold bg-gold/5';
-    if (position <= 2) return 'border-l-silver bg-silver/5';
+  const getResultStyle = (result: 'win' | 'draw' | 'loss') => {
+    if (result === 'win') return 'border-l-gold bg-gold/5';
+    if (result === 'draw') return 'border-l-silver bg-silver/5';
     return 'border-l-destructive/50';
   };
 
@@ -33,26 +33,31 @@ export function MatchResult({ match }: MatchResultProps) {
       </div>
       
       <div className="p-4 space-y-2">
-        {match.order.map((player, index) => (
-          <div
-            key={player.id}
-            className={cn(
-              'flex items-center gap-3 p-2 rounded-lg border-l-4 transition-all hover:bg-secondary/30',
-              getResultStyle(index)
-            )}
-          >
-            <span className="font-display text-lg w-6 text-center text-muted-foreground">{index + 1}º</span>
-            <TeamCrest emoji={player.crestEmoji} teamName={player.teamName} size="sm" />
-            <div className="flex-1 min-w-0">
-              <div className="font-medium text-foreground truncate">{player.teamName}</div>
-              <div className="text-xs text-muted-foreground">{player.name}</div>
+        {match.order.map((orderItem, index) => {
+          const player = getPlayerById(orderItem.playerId);
+          if (!player) return null;
+          
+          return (
+            <div
+              key={orderItem.playerId}
+              className={cn(
+                'flex items-center gap-3 p-2 rounded-lg border-l-4 transition-all hover:bg-secondary/30',
+                getResultStyle(orderItem.result)
+              )}
+            >
+              <span className="font-display text-lg w-6 text-center text-muted-foreground">{index + 1}º</span>
+              <TeamCrest emoji={player.crestEmoji} teamName={player.teamName} size="sm" />
+              <div className="flex-1 min-w-0">
+                <div className="font-medium text-foreground truncate">{player.teamName}</div>
+                <div className="text-xs text-muted-foreground">{player.name}</div>
+              </div>
+              <div className="flex items-center gap-1 text-sm">
+                {getResultIcon(orderItem.result)}
+                <span className="text-muted-foreground hidden sm:inline">{getResultLabel(orderItem.result)}</span>
+              </div>
             </div>
-            <div className="flex items-center gap-1 text-sm">
-              {getResultIcon(index)}
-              <span className="text-muted-foreground hidden sm:inline">{getResultLabel(index)}</span>
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

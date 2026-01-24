@@ -1,10 +1,10 @@
 import { Header } from '@/components/Header';
 import { TeamCard } from '@/components/TeamCard';
-import { mockPlayers } from '@/lib/mockData';
+import { getPlayers } from '@/lib/gameData';
 import { Users } from 'lucide-react';
 
 const Teams = () => {
-  const sortedPlayers = [...mockPlayers].sort((a, b) => b.points - a.points);
+  const sortedPlayers = getPlayers();
 
   return (
     <div className="min-h-screen">

@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { Trophy, Calendar, Crown, Users, ExternalLink } from 'lucide-react';
-import { getCurrentSeason } from '@/lib/mockData';
+import { getCurrentSeasonInfo } from '@/lib/gameData';
 
 const navItems = [
   { path: '/', label: 'Campeonato', icon: Trophy },
@@ -12,6 +12,7 @@ const navItems = [
 
 export function Header() {
   const location = useLocation();
+  const seasonInfo = getCurrentSeasonInfo();
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
@@ -24,7 +25,7 @@ export function Header() {
             </div>
             <div className="hidden sm:block">
               <h1 className="font-display text-xl leading-none text-foreground">DAILY LEAGUE</h1>
-              <p className="text-xs text-muted-foreground">{getCurrentSeason()}</p>
+              <p className="text-xs text-muted-foreground">{seasonInfo.month} {seasonInfo.year}</p>
             </div>
           </Link>
 
