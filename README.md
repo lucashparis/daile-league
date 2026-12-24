@@ -1,73 +1,55 @@
-# Welcome to your Lovable project
+# Daily League
 
-## Project info
+[![CI](https://github.com/lucashparis/daile-league/actions/workflows/ci.yml/badge.svg)](https://github.com/lucashparis/daile-league/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Um campeonato de futebol para deixar as dailies do time mais descontraídas. Prova de conceito.
 
-## How can I edit this code?
+## Funcionalidades
 
-There are several ways of editing your application.
+- Sorteio animado da ordem de fala na daily.
+- Pontuação pela ordem sorteada: 1º vence (+3), 2º e 3º empatam (+1), os demais perdem.
+- Classificação, últimas partidas e cadastro fixo de times.
+- Hall da Fama (a tela existe, mas o encerramento de temporada ainda não foi implementado).
+- Página pública com botão para copiar o link.
 
-**Use Lovable**
+## Stack
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+React 18, TypeScript, Vite 8, React Router 7, Tailwind CSS 3, sonner e lucide-react.
 
-Changes made via Lovable will be committed automatically to this repo.
+## Como funciona
 
-**Use your preferred IDE**
+Não há back end. Os dados ficam no `localStorage` do navegador, então cada navegador tem o próprio campeonato e o link público não compartilha resultados entre pessoas. Os times iniciais estão em `src/lib/gameData.ts`, junto das regras de pontuação.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Estrutura
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+| Pasta | Conteúdo |
+| --- | --- |
+| `src/pages` | Telas: campeonato, sorteio, hall da fama, times, página pública e 404 |
+| `src/components` | Componentes das telas |
+| `src/lib` | Dados, regras e utilitários |
 
-Follow these steps:
+## Rodando localmente
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+Requer Node.js 22.12 ou superior. Não há variáveis de ambiente.
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+npm ci
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Abra http://localhost:8080.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Verificações
 
-**Use GitHub Codespaces**
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Não há testes automatizados.
 
-## What technologies are used for this project?
+## Licença
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+[MIT](LICENSE).
