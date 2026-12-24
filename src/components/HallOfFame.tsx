@@ -7,13 +7,11 @@ export function HallOfFame() {
   const pastChampions = getPastChampions();
   const players = getPlayers();
   
-  // If no past champions, show current leader as potential champion
   if (pastChampions.length === 0) {
     const leader = players[0];
     
     return (
       <div className="space-y-8">
-        {/* No Champions Yet */}
         <div className="relative rounded-2xl overflow-hidden bg-card/80 backdrop-blur-sm border border-border">
           <div className="relative p-8 text-center">
             <Info className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
@@ -47,13 +45,11 @@ export function HallOfFame() {
     );
   }
 
-  // Calculate titles per player
   const titleCounts = pastChampions.reduce((acc, { player }) => {
     acc[player.id] = (acc[player.id] || 0) + 1;
     return acc;
   }, {} as Record<string, number>);
 
-  // Find player with most titles
   const topScorer = Object.entries(titleCounts)
     .sort(([, a], [, b]) => b - a)
     .map(([id, count]) => ({ 
@@ -63,7 +59,6 @@ export function HallOfFame() {
 
   return (
     <div className="space-y-8">
-      {/* Featured Champion */}
       <div className="relative rounded-2xl overflow-hidden bg-card/80 backdrop-blur-sm border border-gold/30 gold-glow">
         <div className="absolute inset-0 bg-gradient-to-br from-gold/10 via-transparent to-gold/5" />
         <div className="relative p-8 text-center">
@@ -86,7 +81,6 @@ export function HallOfFame() {
         </div>
       </div>
 
-      {/* Past Champions List */}
       <div className="rounded-xl overflow-hidden bg-card/80 backdrop-blur-sm border border-border">
         <div className="bg-grass-dark/40 px-6 py-4 border-b border-border flex items-center gap-3">
           <Trophy className="w-6 h-6 text-gold" />

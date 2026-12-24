@@ -1,4 +1,3 @@
-// Tipos de dados para fácil migração para banco de dados
 export interface Player {
   id: string;
   name: string;
@@ -23,7 +22,7 @@ export interface MatchResult {
   }[];
 }
 
-export interface Season {
+interface Season {
   id: string;
   month: string;
   year: number;
@@ -33,14 +32,13 @@ export interface Season {
   endDate?: string;
 }
 
-export interface GameData {
+interface GameData {
   players: Player[];
   matches: MatchResult[];
   seasons: Season[];
 }
 
-// Times cadastrados conforme solicitado
-export const initialPlayers: Player[] = [
+const initialPlayers: Player[] = [
   { 
     id: 'player-1', 
     name: 'Breno Antonuci', 
@@ -98,7 +96,6 @@ export const initialPlayers: Player[] = [
   },
 ];
 
-// Função para obter temporada atual
 export function getCurrentSeasonInfo(): { month: string; year: number; id: string } {
   const now = new Date();
   const months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
@@ -109,13 +106,11 @@ export function getCurrentSeasonInfo(): { month: string; year: number; id: strin
   };
 }
 
-// Função para formatar data
 export function formatDate(dateString: string): string {
   const date = new Date(dateString);
   return date.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
-// Função para embaralhar jogadores
 export function shufflePlayers(players: Player[]): Player[] {
   const shuffled = [...players];
   for (let i = shuffled.length - 1; i > 0; i--) {
@@ -125,8 +120,7 @@ export function shufflePlayers(players: Player[]): Player[] {
   return shuffled;
 }
 
-// Função para calcular pontos baseado na posição
-export function calculatePoints(position: number, totalPlayers: number): { result: 'win' | 'draw' | 'loss'; points: number } {
+function calculatePoints(position: number, totalPlayers: number): { result: 'win' | 'draw' | 'loss'; points: number } {
   if (position === 0) {
     return { result: 'win', points: 3 };
   } else if (position === 1 || position === 2) {
@@ -135,11 +129,9 @@ export function calculatePoints(position: number, totalPlayers: number): { resul
   return { result: 'loss', points: 0 };
 }
 
-// Chave para localStorage
 const STORAGE_KEY = 'daily-league-data';
 
-// Função para carregar dados do localStorage
-export function loadGameData(): GameData {
+function loadGameData(): GameData {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) {
@@ -149,7 +141,6 @@ export function loadGameData(): GameData {
     console.error('Erro ao carregar dados:', error);
   }
   
-  // Retorna dados iniciais se não houver dados salvos
   const seasonInfo = getCurrentSeasonInfo();
   return {
     players: [...initialPlayers],
@@ -164,8 +155,7 @@ export function loadGameData(): GameData {
   };
 }
 
-// Função para salvar dados no localStorage
-export function saveGameData(data: GameData): void {
+function saveGameData(data: GameData): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   } catch (error) {
@@ -173,18 +163,10 @@ export function saveGameData(data: GameData): void {
   }
 }
 
-// Função para exportar dados como JSON (para migração futura)
-export function exportDataAsJSON(): string {
-  const data = loadGameData();
-  return JSON.stringify(data, null, 2);
-}
-
-// Função para registrar uma nova partida
 export function registerMatch(drawnOrder: Player[]): MatchResult {
   const data = loadGameData();
   const seasonInfo = getCurrentSeasonInfo();
   
-  // Criar resultado da partida
   const matchResult: MatchResult = {
     id: `match-${Date.now()}`,
     date: new Date().toISOString().split('T')[0],
@@ -200,7 +182,6 @@ export function registerMatch(drawnOrder: Player[]): MatchResult {
     })
   };
   
-  // Atualizar pontuação dos jogadores
   const updatedPlayers = data.players.map(player => {
     const matchPlayer = matchResult.order.find(o => o.playerId === player.id);
     if (matchPlayer) {
@@ -216,8 +197,7 @@ export function registerMatch(drawnOrder: Player[]): MatchResult {
     return player;
   });
   
-  // Verificar se a temporada atual existe
-  let seasons = [...data.seasons];
+  const seasons = [...data.seasons];
   const currentSeason = seasons.find(s => s.id === seasonInfo.id);
   if (!currentSeason) {
     seasons.push({
@@ -229,7 +209,6 @@ export function registerMatch(drawnOrder: Player[]): MatchResult {
     });
   }
   
-  // Salvar dados atualizados
   const updatedData: GameData = {
     players: updatedPlayers,
     matches: [...data.matches, matchResult],
@@ -241,7 +220,6 @@ export function registerMatch(drawnOrder: Player[]): MatchResult {
   return matchResult;
 }
 
-// Função para obter partidas recentes
 export function getRecentMatches(limit: number = 5): MatchResult[] {
   const data = loadGameData();
   return data.matches
@@ -249,19 +227,16 @@ export function getRecentMatches(limit: number = 5): MatchResult[] {
     .slice(0, limit);
 }
 
-// Função para obter jogadores com pontuação atualizada
 export function getPlayers(): Player[] {
   const data = loadGameData();
   return data.players.sort((a, b) => b.points - a.points);
 }
 
-// Função para obter jogador por ID
 export function getPlayerById(id: string): Player | undefined {
   const data = loadGameData();
   return data.players.find(p => p.id === id);
 }
 
-// Função para obter campeões de temporadas anteriores
 export function getPastChampions(): { season: string; player: Player }[] {
   const data = loadGameData();
   
@@ -275,9 +250,4 @@ export function getPastChampions(): { season: string; player: Player }[] {
       };
     })
     .filter(c => c.player);
-}
-
-// Função para resetar dados (útil para testes)
-export function resetGameData(): void {
-  localStorage.removeItem(STORAGE_KEY);
 }

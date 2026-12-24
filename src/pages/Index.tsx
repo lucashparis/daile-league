@@ -18,12 +18,10 @@ const Index = () => {
         <SeasonBanner />
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* League Table - Main Content */}
           <div className="lg:col-span-2">
             <LeagueTable players={players} title={`Classificação - ${seasonInfo.month} ${seasonInfo.year}`} />
           </div>
           
-          {/* Recent Matches - Sidebar */}
           <div className="space-y-6">
             <div className="flex items-center gap-2 mb-4">
               <Calendar className="w-5 h-5 text-primary" />
@@ -43,7 +41,6 @@ const Index = () => {
         </div>
       </main>
 
-      {/* Footer */}
       <footer className="border-t border-border mt-16">
         <div className="container mx-auto px-4 py-8 text-center">
           <p className="text-muted-foreground text-sm">
