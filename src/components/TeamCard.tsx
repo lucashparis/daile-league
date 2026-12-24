@@ -15,7 +15,7 @@ export function TeamCard({ player, rank }: TeamCardProps) {
 
   const getTrendIcon = () => {
     if (player.wins > player.losses) return <TrendingUp className="w-4 h-4 text-primary" />;
-    if (player.wins < player.losses) return <TrendingDown className="w-4 h-4 text-destructive" />;
+    if (player.wins < player.losses) return <TrendingDown className="w-4 h-4 text-destructive-text" />;
     return <Minus className="w-4 h-4 text-muted-foreground" />;
   };
 
@@ -60,7 +60,7 @@ export function TeamCard({ player, rank }: TeamCardProps) {
             <div className="text-xs text-muted-foreground uppercase">Empates</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-display text-destructive">{player.losses}</div>
+            <div className="text-2xl font-display text-destructive-text">{player.losses}</div>
             <div className="text-xs text-muted-foreground uppercase">Derrotas</div>
           </div>
         </div>

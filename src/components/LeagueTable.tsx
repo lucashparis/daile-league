@@ -82,7 +82,7 @@ export function LeagueTable({ players, title = 'Classificação' }: LeagueTableP
                 <td className="px-4 py-3 text-center text-muted-foreground">{player.gamesPlayed}</td>
                 <td className="px-4 py-3 text-center text-primary font-medium">{player.wins}</td>
                 <td className="px-4 py-3 text-center text-muted-foreground">{player.draws}</td>
-                <td className="px-4 py-3 text-center text-destructive">{player.losses}</td>
+                <td className="px-4 py-3 text-center text-destructive-text">{player.losses}</td>
                 <td className="px-4 py-3 text-center">
                   <span className={cn(
                     'font-display text-xl',

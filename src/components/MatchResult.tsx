@@ -11,7 +11,7 @@ export function MatchResult({ match }: MatchResultProps) {
   const getResultIcon = (result: 'win' | 'draw' | 'loss') => {
     if (result === 'win') return <Trophy className="w-4 h-4 text-gold" />;
     if (result === 'draw') return <Handshake className="w-4 h-4 text-silver" />;
-    return <X className="w-4 h-4 text-destructive/60" />;
+    return <X className="w-4 h-4 text-destructive-text" />;
   };
 
   const getResultLabel = (result: 'win' | 'draw' | 'loss') => {
