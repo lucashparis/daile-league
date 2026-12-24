@@ -11,7 +11,6 @@ const Teams = () => {
       <Header />
       
       <main className="container mx-auto px-4 py-8">
-        {/* Page Header */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 bg-grass/20 rounded-full px-4 py-2 mb-4">
             <Users className="w-4 h-4 text-grass-light" />
@@ -27,7 +26,6 @@ const Teams = () => {
           </p>
         </div>
 
-        {/* Teams Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {sortedPlayers.map((player, index) => (
             <TeamCard key={player.id} player={player} rank={index + 1} />

@@ -8,9 +8,7 @@ const HallOfFamePage = () => {
       <Header />
       
       <main className="container mx-auto px-4 py-8">
-        {/* Page Header */}
         <div className="text-center mb-12 relative">
-          {/* Decorative stars */}
           <div className="absolute top-0 left-1/4 text-gold/20 animate-float">
             <Star className="w-8 h-8" fill="currentColor" />
           </div>
@@ -35,7 +33,6 @@ const HallOfFamePage = () => {
           </p>
         </div>
 
-        {/* Hall of Fame Content */}
         <div className="max-w-3xl mx-auto">
           <HallOfFame />
         </div>

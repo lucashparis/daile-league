@@ -27,7 +27,6 @@ export function TeamCard({ player, rank }: TeamCardProps) {
         rank === 1 && 'border-gold/50 gold-glow'
       )}
     >
-      {/* Rank Badge */}
       <div className={cn(
         'absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center font-display text-lg',
         rank === 1 ? 'bg-gold text-background' : 
@@ -39,7 +38,6 @@ export function TeamCard({ player, rank }: TeamCardProps) {
       </div>
 
       <div className="p-6">
-        {/* Team Info */}
         <div className="flex flex-col items-center text-center mb-6">
           <TeamCrest 
             emoji={player.crestEmoji} 
@@ -52,7 +50,6 @@ export function TeamCard({ player, rank }: TeamCardProps) {
           <p className="text-muted-foreground">{player.name}</p>
         </div>
 
-        {/* Stats Grid */}
         <div className="grid grid-cols-3 gap-4 mb-4">
           <div className="text-center">
             <div className="text-2xl font-display text-primary">{player.wins}</div>
@@ -68,7 +65,6 @@ export function TeamCard({ player, rank }: TeamCardProps) {
           </div>
         </div>
 
-        {/* Footer Stats */}
         <div className="flex items-center justify-between pt-4 border-t border-border">
           <div className="flex items-center gap-2">
             <Trophy className={cn(

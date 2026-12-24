@@ -23,7 +23,6 @@ const PublicPage = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Public Header */}
       <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-16">
@@ -54,7 +53,6 @@ const PublicPage = () => {
       </header>
 
       <main className="container mx-auto px-4 py-8 space-y-12">
-        {/* Season Banner */}
         <section className="text-center py-12 relative">
           <div className="absolute inset-0 grass-texture opacity-20 rounded-2xl" />
           <div className="relative">
@@ -67,7 +65,6 @@ const PublicPage = () => {
           </div>
         </section>
 
-        {/* League Table Section */}
         <section>
           <div className="flex items-center gap-3 mb-6">
             <Trophy className="w-6 h-6 text-gold" />
@@ -76,7 +73,6 @@ const PublicPage = () => {
           <LeagueTable players={players} />
         </section>
 
-        {/* Recent Matches Section */}
         <section>
           <div className="flex items-center gap-3 mb-6">
             <Calendar className="w-6 h-6 text-primary" />
@@ -95,7 +91,6 @@ const PublicPage = () => {
           )}
         </section>
 
-        {/* Hall of Fame Section */}
         <section>
           <div className="flex items-center gap-3 mb-6">
             <Crown className="w-6 h-6 text-gold" />
@@ -105,7 +100,6 @@ const PublicPage = () => {
         </section>
       </main>
 
-      {/* Footer */}
       <footer className="border-t border-border mt-16">
         <div className="container mx-auto px-4 py-8 text-center">
           <p className="text-muted-foreground text-sm">

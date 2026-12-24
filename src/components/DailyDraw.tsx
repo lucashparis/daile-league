@@ -23,7 +23,6 @@ export function DailyDraw() {
     const shuffled = shufflePlayers(players);
     setDrawnOrder(shuffled);
 
-    // Reveal each player one by one with dramatic timing
     for (let i = 0; i < shuffled.length; i++) {
       await new Promise(resolve => setTimeout(resolve, 800));
       setCurrentRevealIndex(i);
@@ -71,7 +70,6 @@ export function DailyDraw() {
 
   return (
     <div className="space-y-6">
-      {/* Draw Controls */}
       <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
         {!drawComplete && (
           <Button
@@ -124,7 +122,6 @@ export function DailyDraw() {
         )}
       </div>
 
-      {/* Saved confirmation */}
       {isSaved && (
         <div className="text-center py-2">
           <span className="inline-flex items-center gap-2 bg-grass/20 text-grass-light px-4 py-2 rounded-full text-sm font-medium">
@@ -133,7 +130,6 @@ export function DailyDraw() {
         </div>
       )}
 
-      {/* Draw Animation Area */}
       {isDrawing && currentRevealIndex < 0 && (
         <div className="flex justify-center py-16">
           <div className="relative">
@@ -145,7 +141,6 @@ export function DailyDraw() {
         </div>
       )}
 
-      {/* Draw Results */}
       {drawnOrder.length > 0 && (
         <div className="space-y-3 max-w-2xl mx-auto">
           {drawnOrder.map((player, index) => {
@@ -200,7 +195,6 @@ export function DailyDraw() {
         </div>
       )}
 
-      {/* Empty State */}
       {!isDrawing && drawnOrder.length === 0 && (
         <div className="text-center py-12">
           <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-grass/10 flex items-center justify-center">
