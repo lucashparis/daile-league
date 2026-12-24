@@ -31,7 +31,7 @@ const PublicPage = () => {
                 <span className="text-xl">⚽</span>
               </div>
               <div>
-                <h1 className="font-display text-xl leading-none text-foreground">DAILY LEAGUE</h1>
+                <p className="font-display text-xl leading-none tracking-tight text-foreground">DAILY LEAGUE</p>
                 <p className="text-xs text-muted-foreground">{seasonInfo.month} {seasonInfo.year}</p>
               </div>
             </div>
@@ -56,9 +56,9 @@ const PublicPage = () => {
         <section className="text-center py-12 relative">
           <div className="absolute inset-0 grass-texture opacity-20 rounded-2xl" />
           <div className="relative">
-            <h2 className="font-display text-4xl md:text-6xl text-foreground mb-4">
+            <h1 className="font-display text-4xl md:text-6xl text-foreground mb-4">
               {seasonInfo.month} {seasonInfo.year}
-            </h2>
+            </h1>
             <p className="text-xl text-muted-foreground">
               Acompanhe a classificação do campeonato das dailies em tempo real
             </p>

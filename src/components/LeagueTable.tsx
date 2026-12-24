@@ -43,7 +43,7 @@ export function LeagueTable({ players, title = 'Classificação' }: LeagueTableP
         <h2 className="font-display text-2xl tracking-wider text-foreground">{title}</h2>
       </div>
       
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Tabela de classificação">
         <table className="w-full">
           <thead>
             <tr className="border-b border-border bg-secondary/50">

@@ -46,7 +46,7 @@ export function TeamCard({ player, rank }: TeamCardProps) {
             isChampion={rank === 1}
             className="mb-4 group-hover:animate-float"
           />
-          <h3 className="font-display text-2xl text-foreground">{player.teamName}</h3>
+          <h2 className="font-display text-2xl text-foreground">{player.teamName}</h2>
           <p className="text-muted-foreground">{player.name}</p>
         </div>
 

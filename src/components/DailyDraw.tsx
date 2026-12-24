@@ -200,7 +200,7 @@ export function DailyDraw() {
           <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-grass/10 flex items-center justify-center">
             <span className="text-5xl">⚽</span>
           </div>
-          <h3 className="font-display text-2xl text-foreground mb-2">Pronto para a Daily?</h3>
+          <h2 className="font-display text-2xl text-foreground mb-2">Pronto para a Daily?</h2>
           <p className="text-muted-foreground max-w-md mx-auto">
             Clique em "Iniciar Daily" para sortear a ordem de fala de hoje. 
             Quem falar primeiro ganha a vitória!

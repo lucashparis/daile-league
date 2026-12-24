@@ -20,10 +20,10 @@ export function Header() {
         <div className="flex items-center justify-between h-16">
           <Link to="/" className="flex items-center gap-3 group">
             <div className="w-10 h-10 rounded-full bg-grass flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-              <span className="text-xl">⚽</span>
+              <span aria-hidden="true" className="text-xl">⚽</span>
             </div>
-            <div className="hidden sm:block">
-              <h1 className="font-display text-xl leading-none text-foreground">DAILY LEAGUE</h1>
+            <div className="sr-only sm:not-sr-only">
+              <p className="font-display text-xl leading-none tracking-tight text-foreground">DAILY LEAGUE</p>
               <p className="text-xs text-muted-foreground">{seasonInfo.month} {seasonInfo.year}</p>
             </div>
           </Link>
@@ -42,7 +42,7 @@ export function Header() {
                 )}
               >
                 <Icon className="w-4 h-4" />
-                <span className="hidden md:inline">{label}</span>
+                <span className="sr-only md:not-sr-only">{label}</span>
               </Link>
             ))}
           </nav>
@@ -52,7 +52,7 @@ export function Header() {
             className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary hover:bg-secondary/80 text-foreground text-sm font-medium transition-all"
           >
             <ExternalLink className="w-4 h-4" />
-            <span className="hidden sm:inline">Página Pública</span>
+            <span className="sr-only sm:not-sr-only">Página Pública</span>
           </Link>
         </div>
       </div>
