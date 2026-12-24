@@ -53,13 +53,13 @@ export function DailyDraw() {
   const getResultIcon = (position: number) => {
     if (position === 0) return <Trophy className="w-5 h-5 text-gold" />;
     if (position <= 2) return <Handshake className="w-5 h-5 text-silver" />;
-    return <X className="w-5 h-5 text-destructive/60" />;
+    return <X className="w-5 h-5 text-destructive-text" />;
   };
 
   const getResultLabel = (position: number) => {
     if (position === 0) return { text: 'VITÓRIA', points: '+3 pts', color: 'text-gold' };
     if (position <= 2) return { text: 'EMPATE', points: '+1 pt', color: 'text-silver' };
-    return { text: 'DERROTA', points: '0 pts', color: 'text-destructive/60' };
+    return { text: 'DERROTA', points: '0 pts', color: 'text-destructive-text' };
   };
 
   const getCardStyle = (position: number) => {
